@@ -1,0 +1,44 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "node scripts/vercel-ignore-build.mjs",
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "design/**": true,
+      "cursor/**": false,
+      "claude/**": false,
+      "codex/**": false,
+      "t3/**": false,
+      "grok/**": false,
+      "gemini/**": false,
+      "copilot/**": false,
+      "dependabot/**": false,
+      "pr-assets/**": false
+    }
+  },
+  "github": {
+    "autoJobCancelation": true
+  },
+  "crons": [
+    {
+      "path": "/api/cron/photo-releases",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron/asset-expiry",
+      "schedule": "15 6 * * *"
+    },
+    {
+      "path": "/api/cron/ai-backfill",
+      "schedule": "30 6 * * *"
+    },
+    {
+      "path": "/api/cron/dropbox-r2-jobs",
+      "schedule": "45 6 * * *"
+    },
+    {
+      "path": "/api/cron/rejected-cleanup",
+      "schedule": "0 7 * * *"
+    }
+  ]
+}

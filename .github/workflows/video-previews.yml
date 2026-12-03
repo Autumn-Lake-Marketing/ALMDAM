@@ -1,0 +1,74 @@
+# ALMDAM video previews (Cloudinary removal, part C). Runs scripts/video-worker.mjs on a GitHub
+# runner: ffmpeg makes each new video's 720p streaming preview and poster frame, and the app keeps
+# them in R2. The runner never holds R2 keys; it only uses the presigned links the app hands out.
+#
+# Starts when ALMDAM sends a `video-previews` repository_dispatch (new video uploads, when
+# VIDEO_WORKER_GITHUB_TOKEN and VIDEO_WORKER_GITHUB_REPO are set on Vercel), by hand (Run workflow),
+# and once a day as a safety net. With the VIDEO_WORKER_SECRET repository secret unset it does
+# nothing and ends in seconds.
+#
+# Cost: GitHub Actions minutes included with the account's plan (private repositories: 2,000 a
+# month on GitHub Free). A preview takes roughly 0.5–2 runner minutes per minute of video. No other
+# service is used.
+
+name: Video previews
+
+on:
+  repository_dispatch:
+    types: [video-previews]
+  workflow_dispatch:
+  schedule:
+    - cron: "40 7 * * *"
+
+permissions:
+  contents: read
+
+# One run at a time; a dispatch while one runs waits, and the running one also takes new videos.
+concurrency:
+  group: video-previews
+  cancel-in-progress: false
+
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Check setup
+        id: setup
+        env:
+          VIDEO_WORKER_SECRET: ${{ secrets.VIDEO_WORKER_SECRET }}
+        run: |
+          if [ -z "$VIDEO_WORKER_SECRET" ]; then
+            echo "VIDEO_WORKER_SECRET is not set for this repository; nothing to do."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout the worker script
+        if: steps.setup.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/video-worker.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node
+        if: steps.setup.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install ffmpeg
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -hide_banner -version | head -1
+
+      - name: Make previews
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          VIDEO_WORKER_SECRET: ${{ secrets.VIDEO_WORKER_SECRET }}
+          ALMDAM_ORIGIN: ${{ vars.ALMDAM_ORIGIN || 'https://almdam.vercel.app' }}
+          VIDEO_WORKER_BUDGET_SECONDS: "18000"
+        run: node scripts/video-worker.mjs

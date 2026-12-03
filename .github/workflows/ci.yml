@@ -1,0 +1,57 @@
+# Pull requests and pushes to main. Uses the check scripts in package.json
+# (lint, test, build, typecheck). npm matches package-lock.json. Node 22
+# matches the lockfile engines that require >=22 (AI SDK, PDFium).
+#
+# `npm run typecheck` is `tsc --noEmit`. On a clean tree it fails with
+# "Cannot find name 'LayoutProps'" until Next writes route helpers during
+# `next build` (also `next dev` / `next typegen`). It stays after the build
+# so that check still gates merges.
+#
+# No database job: supabase/ holds migrations, but package.json has no db
+# test script. `npm test` is the lib unit tests and does not need Postgres.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          # Build-time public placeholders only. Not real credentials.
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy-anon-key
+          NEXT_PUBLIC_DROPBOX_APP_KEY: dummy-dropbox-app-key
+
+      - name: Typecheck
+        run: npm run typecheck
