@@ -10,6 +10,8 @@ import { PageHeader } from "@/app/components/ui/PageHeader";
 import { EmptyState } from "@/app/components/ui/EmptyState";
 import { ReleasesTable } from "@/app/components/releases/ReleasesTable";
 
+export const metadata = { title: "Photo releases" };
+
 export default async function ReleasesPage({
   searchParams,
 }: {

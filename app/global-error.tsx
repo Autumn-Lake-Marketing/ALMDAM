@@ -19,7 +19,7 @@ export default function GlobalError({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full">
-        <title>Autumn Lake Healthcare · Something went wrong</title>
+        <title>Autumn Lake Healthcare – Something went wrong</title>
         <main className="flex min-h-screen items-center justify-center px-4 py-16">
           <div className="card flex w-full max-w-md flex-col items-center gap-3 px-6 py-10 text-center">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-subtle text-ink-muted">

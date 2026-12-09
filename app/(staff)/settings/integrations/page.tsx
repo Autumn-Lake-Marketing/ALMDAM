@@ -25,6 +25,8 @@ import { SectionSettings } from "../section-settings";
 import { videoPreviewSummary } from "@/lib/video-previews";
 import { describeVideoPreviews } from "@/lib/video-media-rules";
 
+export const metadata = { title: "Settings – Integrations" };
+
 export default async function IntegrationsSettingsPage() {
   await connection();
   const user = await requireRole("admin");

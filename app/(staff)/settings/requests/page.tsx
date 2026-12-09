@@ -79,6 +79,8 @@ function RequestSettingsInbox({
   );
 }
 
+export const metadata = { title: "Settings – Requests" };
+
 export default async function RequestsSettingsPage() {
   await connection();
   const queueP = early(listStaffRequests(ALL_REQUESTS));

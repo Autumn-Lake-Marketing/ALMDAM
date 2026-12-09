@@ -5,6 +5,8 @@ import { utcToday } from "@/lib/photo-release-rules";
 import { PageHeader } from "@/app/components/ui/PageHeader";
 import { ReleaseForm } from "@/app/components/releases/ReleaseForm";
 
+export const metadata = { title: "New photo release" };
+
 export default async function NewReleasePage({
   searchParams,
 }: {

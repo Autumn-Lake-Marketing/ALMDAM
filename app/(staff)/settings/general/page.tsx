@@ -21,6 +21,8 @@ async function loadFlagMeta(keys: string[]): Promise<Map<string, FlagMeta>> {
   }
 }
 
+export const metadata = { title: "Settings – General" };
+
 export default async function GeneralSettingsPage() {
   await connection();
   const modules = SETTINGS.filter((entry) => entry.module && entry.kind === "flag").map((entry) => entry.id);

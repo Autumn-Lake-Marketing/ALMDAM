@@ -42,6 +42,8 @@ function searchWords(value: string | string[] | undefined): string {
  * finds every kit). "See all Branding logos" in a Library search, and old Library links with
  * `type=core`, open this page with the words.
  */
+export const metadata = { title: "Branding" };
+
 export default async function CoreKitsPage({
   searchParams,
 }: {

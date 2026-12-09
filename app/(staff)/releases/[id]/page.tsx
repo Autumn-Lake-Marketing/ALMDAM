@@ -12,6 +12,8 @@ import { ReleaseDetailClient } from "@/app/components/releases/ReleaseDetailClie
 import { subjectSummary } from "@/app/components/releases/ReleaseStatusPill";
 import { pictureRole } from "@/lib/access-grant-rules";
 
+export const metadata = { title: "Photo release" };
+
 export default async function ReleasePage({
   params,
   searchParams,
