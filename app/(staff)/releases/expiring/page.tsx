@@ -69,6 +69,8 @@ function ReleaseTable({
   );
 }
 
+export const metadata = { title: "Releases expiring soon" };
+
 export default async function ExpiringReleasesPage() {
   await connection();
   const user = await requireRole("admin");

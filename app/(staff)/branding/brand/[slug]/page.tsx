@@ -30,6 +30,8 @@ async function loadMasterSvgText(media: MediaDelivery, master: { id: string; clo
   }
 }
 
+export const metadata = { title: "Brand" };
+
 export default async function CoreBrandPage({
   params,
   searchParams,

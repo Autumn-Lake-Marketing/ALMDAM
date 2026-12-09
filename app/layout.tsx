@@ -31,8 +31,8 @@ const manrope = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Autumn Lake Healthcare · Library",
-    template: "Autumn Lake Healthcare · %s",
+    default: "Autumn Lake Healthcare",
+    template: "Autumn Lake Healthcare – %s",
   },
   description: "Autumn Lake Healthcare facility photo and video library.",
 };

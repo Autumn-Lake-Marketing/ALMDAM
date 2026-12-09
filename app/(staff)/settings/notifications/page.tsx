@@ -3,6 +3,8 @@ import { requireRole } from "@/lib/auth";
 import { getFeatureFlags } from "@/lib/feature-flags";
 import { SectionSettings } from "../section-settings";
 
+export const metadata = { title: "Settings – Notifications" };
+
 export default async function NotificationsSettingsPage() {
   await connection();
   const user = await requireRole("admin");

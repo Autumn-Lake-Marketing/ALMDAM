@@ -7,6 +7,8 @@ import { SectionSettings } from "../section-settings";
 import { RegionsPanel } from "../RegionsPanel";
 import { listRegionsState } from "@/lib/regions";
 
+export const metadata = { title: "Settings – Library" };
+
 export default async function LibrarySettingsPage() {
   await connection();
   const user = await requireRole("admin");

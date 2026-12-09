@@ -5,6 +5,8 @@ import { getFeatureFlags, photoReleasesEnabled } from "@/lib/feature-flags";
 import { countExpiringReleases } from "@/lib/photo-releases";
 import { SectionSettings } from "../section-settings";
 
+export const metadata = { title: "Settings – Compliance" };
+
 export default async function ComplianceSettingsPage() {
   await connection();
   const user = await requireRole("admin");

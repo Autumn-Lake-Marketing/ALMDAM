@@ -34,7 +34,8 @@ import { LibraryHome } from "@/app/components/LibraryHome";
 import { LibraryInstant } from "@/app/components/library/LibraryInstant";
 import { pictureRole, pictureRoleFor } from "@/lib/access-grant-rules";
 
-export const metadata = { title: "Library" };
+// The home tab shows just the app name, not "Autumn Lake Healthcare – Library".
+export const metadata = { title: { absolute: "Autumn Lake Healthcare" } };
 
 /** Keep this page in the browser cache so Back does not wait on the server. Seconds. */
 export const unstable_dynamicStaleTime = 120;

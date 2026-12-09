@@ -14,6 +14,8 @@ import { getFeatureFlags } from "@/lib/feature-flags";
 import { AiSearchPanel } from "../AiSearchPanel";
 import { SectionSettings } from "../section-settings";
 
+export const metadata = { title: "Settings – AI & smart search" };
+
 export default async function AiSettingsPage() {
   await connection();
   const user = await requireRole("admin");

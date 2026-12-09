@@ -16,6 +16,8 @@ type UserRow = {
   last_sign_in_at: string | null;
 };
 
+export const metadata = { title: "Settings – Users & access" };
+
 export default async function UsersSettingsPage({
   searchParams,
 }: {
