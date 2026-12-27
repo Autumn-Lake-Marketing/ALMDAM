@@ -4,6 +4,7 @@
  */
 
 import { cursorConfigSnippet } from "./ai-apps-page-rules";
+import { SITE_ORIGIN } from "./site-origin";
 
 export const HELP_SECTIONS = [
   { id: "general", label: "General" },
@@ -474,7 +475,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     section: "integrations",
     title: "AI apps",
     popover: "Lets people connect an AI app, like Claude or ChatGPT, to ALMDAM. The app can never do more than the person who connected it. Off: AI apps are paused and pick up again by themselves when you turn this back on.",
-    what: "An AI app connects as one person, through the address https://almdam.vercel.app/api/mcp. With Read it can search the library, read file details, look at a small copy of a picture (at most 768 pixels, never the original, and only files the person sees without a watermark; the picture goes to that AI app and its model), and make download links that work for 10 minutes. With Contribute it can also upload files and new versions (through private upload links, never through the chat), import from Dropbox, edit tags (people with Edit tags, Approvers and Admins by default; Contributors add tags only while uploading), make requests, and add files to the person's own collections. New files are Pending until an approver reviews them. With Review it can also work the review queue (approve, restrict, or reject with a reason, and lift restrictions), record privacy checks the person made, set expiry, attach or detach photo releases, and manage upload, request, and share links, with the same checks as ALMDAM. With Admin (admins only) it can also manage people, invites, roles, AI limits, settings, any collection, and Branding kits, archive or delete files, and read analytics. It never changes the person who connected it, never demotes the last admin, and never sees secrets. Rejecting, revoking, new outside links, every admin change, and other risky changes always ask the person to confirm first. Every call shows in Activity with an AI badge.",
+    what: `An AI app connects as one person, through the address ${SITE_ORIGIN}/api/mcp. With Read it can search the library, read file details, look at a small copy of a picture (at most 768 pixels, never the original, and only files the person sees without a watermark; the picture goes to that AI app and its model), and make download links that work for 10 minutes. With Contribute it can also upload files and new versions (through private upload links, never through the chat), import from Dropbox, edit tags (people with Edit tags, Approvers and Admins by default; Contributors add tags only while uploading), make requests, and add files to the person's own collections. New files are Pending until an approver reviews them. With Review it can also work the review queue (approve, restrict, or reject with a reason, and lift restrictions), record privacy checks the person made, set expiry, attach or detach photo releases, and manage upload, request, and share links, with the same checks as ALMDAM. With Admin (admins only) it can also manage people, invites, roles, AI limits, settings, any collection, and Branding kits, archive or delete files, and read analytics. It never changes the person who connected it, never demotes the last admin, and never sees secrets. Rejecting, revoking, new outside links, every admin change, and other risky changes always ask the person to confirm first. Every call shows in Activity with an AI badge.`,
     when: "Turn it on when staff want to ask an AI to find, fetch, or add files for them. Each person still has to connect their own app and say what it may do.",
     off: "AI apps are paused. No app can connect or do anything, and apps are told to try again later, but nobody is signed out: connections and personal keys are kept, and apps carry on by themselves when you turn this back on (an app that was not used for 30 days connects again). Disconnect and Disconnect everyone are different: they are permanent.",
     example: "A coordinator asks Claude for “approved photos of the Bayside garden from this summer” and gets links to the right files.",
@@ -923,7 +924,7 @@ export function helpArticlesIn(section: HelpSectionId): HelpArticle[] {
 // ---------------------------------------------------------------------------
 
 /** The address every AI app connects to. */
-export const ALMDAM_MCP_URL = "https://almdam.vercel.app/api/mcp";
+export const ALMDAM_MCP_URL = `${SITE_ORIGIN}/api/mcp`;
 
 export type AiSetupGuide = {
   id: "cursor" | "claude" | "chatgpt" | "other";

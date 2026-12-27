@@ -1,6 +1,7 @@
 /** Pure sign-in and role rules. No database, cookies, or network. */
 
 import { sanitizeNextPath } from "./safe-next";
+import { SITE_ORIGIN } from "./site-origin";
 
 export const APP_ROLES = ["guest", "viewer", "contributor", "approver", "admin"] as const;
 export type AppRole = (typeof APP_ROLES)[number];
@@ -69,7 +70,7 @@ export function preapproveHelp(domains: readonly string[]): string {
   else if (labels.length > 2) {
     who = `Anyone ${labels.slice(0, -1).join(", ")}, or ${labels[labels.length - 1]}`;
   }
-  return `Lets this email sign in and sets their starting role. No email is sent — tell them to open almdam.vercel.app and choose “First time here? Set a password”. ${who} can already sign in as a Viewer.`;
+  return `Lets this email sign in and sets their starting role. No email is sent — tell them to open ${new URL(SITE_ORIGIN).host} and choose “First time here? Set a password”. ${who} can already sign in as a Viewer.`;
 }
 
 export function normalizeAuthEmail(value: string): string | null {

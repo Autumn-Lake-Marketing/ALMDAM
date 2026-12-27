@@ -1,5 +1,6 @@
 /** Pure notification and Slack text rules. No database or network. */
 
+import { SITE_ORIGIN } from "./site-origin";
 import { hasRole, type AppRole } from "./auth-rules";
 import { can, roleAccess, type Access, type Capability } from "./access-grant-rules";
 
@@ -20,7 +21,7 @@ export const NOTIFICATION_KINDS = [
 
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
-export const ALMDAM_ORIGIN = "https://almdam.vercel.app";
+export const ALMDAM_ORIGIN = SITE_ORIGIN;
 
 const ALLOWED_ORIGINS = new Set([ALMDAM_ORIGIN, "http://localhost:3000"]);
 

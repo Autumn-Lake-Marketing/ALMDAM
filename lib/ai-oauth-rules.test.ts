@@ -14,7 +14,7 @@ import {
   wwwAuthenticate,
 } from "./ai-oauth-rules";
 
-const ORIGIN = "https://almdam.vercel.app";
+const ORIGIN = "https://assets.autumnlakemarketing.com";
 const CHALLENGE = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM";
 
 test("redirect URIs: https, loopback http, and app schemes only", () => {
@@ -128,7 +128,7 @@ test("resource, redirect, and discovery helpers", () => {
   const server = authorizationServerMetadata(ORIGIN);
   assert.equal(server.authorization_endpoint, `${ORIGIN}/connect`);
   assert.deepEqual(server.code_challenge_methods_supported, ["S256"]);
-  assert.match(wwwAuthenticate(ORIGIN), /resource_metadata="https:\/\/almdam\.vercel\.app\/\.well-known\/oauth-protected-resource"/);
+  assert.match(wwwAuthenticate(ORIGIN), /resource_metadata="https:\/\/assets\.autumnlakemarketing\.com\/\.well-known\/oauth-protected-resource"/);
   assert.match(
     wwwAuthenticate(ORIGIN, { code: "invalid_token", description: 'Bad "token"' }),
     /error="invalid_token", error_description="Bad token"/,

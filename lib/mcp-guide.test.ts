@@ -132,7 +132,7 @@ test("setup guides: Help, Account → AI apps, and almdam://guide/ai-setup come 
       assert.deepEqual(jargonIn(piece), [], `${guide.id}: ${piece}`);
     }
   }
-  assert.equal(ALMDAM_MCP_URL, "https://almdam.vercel.app/api/mcp");
+  assert.equal(ALMDAM_MCP_URL, "https://assets.autumnlakemarketing.com/api/mcp");
   assert.ok(text.indexOf(ALMDAM_MCP_URL) < text.indexOf("## Cursor"), "the address comes before the steps");
   const cursor = AI_SETUP_GUIDES.find((guide) => guide.id === "cursor");
   assert.equal(cursor?.snippet, cursorConfigSnippet(ALMDAM_MCP_URL), "Cursor gets its settings file entry");
