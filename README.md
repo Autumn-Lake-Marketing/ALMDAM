@@ -387,7 +387,8 @@ helper.
 Settings tab:
 
 - **Chooser / Saver / Embed**: allow Chooser.
-- **Chooser domains**: `almdam.vercel.app` and `localhost` (and any preview host).
+- **Chooser domains**: `dam.autumnlakemarketing.com` and `localhost` (and any preview host).
+  Keep `assets.autumnlakemarketing.com` and `almdam.vercel.app` while the previous addresses still work.
 - Enable **Direct links** (Chooser `linkType: "direct"`; links expire in ~4 hours and are fetched immediately on the server).
 
 On staff `/upload`, the **Dropbox** control opens Chooser with **multi-select**.
@@ -405,7 +406,7 @@ Settings → Extensions → Add:
 
 | field | value |
 | --- | --- |
-| Extension URI | `https://almdam.vercel.app/dropbox/extension` |
+| Extension URI | `https://dam.autumnlakemarketing.com/dropbox/extension` |
 | Purpose | **Sharing/Sending files** (Share menu). Also add a second Extension with **Opening/Editing files** if you want it under Open. |
 | Supported file types | Leave broad, or list extensions you care about (`png,jpg,jpeg,gif,webp,pdf,mp4,mov,…`) |
 | Max file size (MB) | `50` (matches staff upload) |
@@ -413,7 +414,9 @@ Settings → Extensions → Add:
 
 OAuth redirect URIs (Settings):
 
-- `https://almdam.vercel.app/api/dropbox/oauth/callback`
+- `https://dam.autumnlakemarketing.com/api/dropbox/oauth/callback`
+- `https://assets.autumnlakemarketing.com/api/dropbox/oauth/callback` (keep while the previous address still works)
+- `https://almdam.vercel.app/api/dropbox/oauth/callback` (keep while the previous address still works)
 - `http://localhost:3000/api/dropbox/oauth/callback`
 
 Dropbox redirects to the Extension URI with `file_id` (and `require_role=work|personal`).

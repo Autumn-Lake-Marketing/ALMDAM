@@ -78,7 +78,7 @@ test("slack text is kind, short id, and an ALMDAM link", () => {
   assert.equal(text.includes("portrait"), false);
   assert.equal(text.includes("filename"), false);
   assert.equal(text.includes("evil.example"), false);
-  assert.match(text, /^asset_expiring 3f2a9c1e https:\/\/almdam\.vercel\.app\/assets\//);
+  assert.match(text, /^asset_expiring 3f2a9c1e https:\/\/dam\.autumnlakemarketing\.com\/assets\//);
 });
 
 test("slack accepts the production origin and localhost only", () => {
@@ -93,14 +93,14 @@ test("slack accepts the production origin and localhost only", () => {
     kind: "share_link_opened",
     entityId: ASSET,
     linkPath: "/collections/abc",
-    origin: "https://almdam.vercel.app/",
+    origin: "https://dam.autumnlakemarketing.com/",
   });
-  assert.ok(prod.startsWith("share_link_opened 3f2a9c1e https://almdam.vercel.app/collections/abc"));
+  assert.ok(prod.startsWith("share_link_opened 3f2a9c1e https://dam.autumnlakemarketing.com/collections/abc"));
 });
 
 test("notification paths stay relative", () => {
   assert.equal(safeNotificationPath("/assets/abc"), "/assets/abc");
-  assert.equal(safeNotificationPath("https://almdam.vercel.app/assets/abc"), null);
+  assert.equal(safeNotificationPath("https://dam.autumnlakemarketing.com/assets/abc"), null);
   assert.equal(safeNotificationPath("//evil"), null);
   assert.equal(safeNotificationPath(null), null);
 });

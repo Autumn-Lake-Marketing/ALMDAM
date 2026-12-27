@@ -13,7 +13,7 @@
  * Range requests, so a 60 GB original is never downloaded whole; only the preview (about 1 GB per
  * hour of video) and the poster are written to the local disk.
  *
- * Env: VIDEO_WORKER_SECRET (required), ALMDAM_ORIGIN (default https://almdam.vercel.app),
+ * Env: VIDEO_WORKER_SECRET (required), ALMDAM_ORIGIN (default https://dam.autumnlakemarketing.com),
  * VIDEO_WORKER_BUDGET_SECONDS (stop taking new videos after this; default 5 hours),
  * VIDEO_WORKER_PRESET (x264 preset; default veryfast).
  *
@@ -25,7 +25,7 @@ import { mkdtemp, open, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const ORIGIN = (process.env.ALMDAM_ORIGIN || "https://almdam.vercel.app").replace(/\/+$/, "");
+const ORIGIN = (process.env.ALMDAM_ORIGIN || "https://dam.autumnlakemarketing.com").replace(/\/+$/, "");
 const SECRET = (process.env.VIDEO_WORKER_SECRET || "").trim();
 const BUDGET_S = Number(process.env.VIDEO_WORKER_BUDGET_SECONDS || 5 * 60 * 60);
 const PRESET = /^(ultrafast|superfast|veryfast|faster|fast|medium)$/.test(process.env.VIDEO_WORKER_PRESET || "")

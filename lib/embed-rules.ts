@@ -4,6 +4,7 @@
  */
 
 import { randomBytes } from "node:crypto";
+import { SITE_ORIGIN } from "./site-origin";
 import { extensionForMime, isDownloadFormat, isOriginalOnlyMime } from "./download-presets";
 
 export const EMBED_HIT_WINDOW_MS = 60_000;
@@ -277,7 +278,7 @@ export function embedBlockedHeaders(): Record<string, string> {
 
 export function requestOriginFromHeaders(headerList: { get(name: string): string | null }): string {
   const host = (headerList.get("x-forwarded-host") ?? headerList.get("host") ?? "").split(",")[0]?.trim() ?? "";
-  if (!HOST_RE.test(host)) return "https://almdam.vercel.app";
+  if (!HOST_RE.test(host)) return SITE_ORIGIN;
   const forwarded = (headerList.get("x-forwarded-proto") ?? "").split(",")[0]?.trim().toLowerCase();
   const proto =
     forwarded === "http" || forwarded === "https"

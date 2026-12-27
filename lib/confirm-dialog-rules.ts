@@ -3,7 +3,7 @@
  * tested without a browser; app/components/ui/ConfirmDialog.tsx draws the dialog.
  *
  * Every "are you sure?" and "leave without saving?" question is this in-app dialog, never the
- * browser's confirm(), alert(), or prompt() box ("almdam.vercel.app says"). The only browser box
+ * browser's confirm(), alert(), or prompt() box ("dam.autumnlakemarketing.com says"). The only browser box
  * left is the one a browser shows by itself when a tab is closed or reloaded mid-upload
  * (beforeunload), which no page can replace.
  *
