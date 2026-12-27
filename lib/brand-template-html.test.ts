@@ -22,8 +22,8 @@ import { EMPTY_PERSON } from "./brand-template-rules";
 const ART = {
   tagline: "/brand/templates/keep-good-going.svg",
   taglineVertical: "/brand/templates/keep-good-going-vertical.svg",
-  taglineEmail: "https://assets.autumnlakemarketing.com/brand/templates/keep-good-going-email.png",
-  awards: "https://assets.autumnlakemarketing.com/brand/templates/signature-awards.png",
+  taglineEmail: "https://dam.autumnlakemarketing.com/brand/templates/keep-good-going-email.png",
+  awards: "https://dam.autumnlakemarketing.com/brand/templates/signature-awards.png",
   taglineSand: "/brand/templates/keep-good-going-sand.svg",
   alhHorizontal: "/brand/templates/alh-horizontal.svg",
   leaves: "/brand/templates/card-leaves.svg",

@@ -158,8 +158,8 @@ test("links for redirects are short-lived, AI apps get absolute links, and email
   assert.ok(link.x! - now <= 600 && link.x! - now > 590);
   const hours = token(media.url(download, ref, { audience: { kind: "link" }, lifetime: "view" }));
   assert.ok(hours.x! - now >= 6 * 3600);
-  const ai = media.withOrigin("https://assets.autumnlakemarketing.com/").url(download, ref, { audience: { kind: "role", role: "viewer" } });
-  assert.match(ai, /^https:\/\/assets\.autumnlakemarketing\.com\/api\/media\//);
+  const ai = media.withOrigin("https://dam.autumnlakemarketing.com/").url(download, ref, { audience: { kind: "role", role: "viewer" } });
+  assert.match(ai, /^https:\/\/dam\.autumnlakemarketing\.com\/api\/media\//);
   const publicLink = media.url(download, ref, { audience: { kind: "public" }, absolute: true });
   const payload = verifyMediaToken(publicLink.slice(publicLink.indexOf("/api/media/") + "/api/media/".length), KEY);
   assert.equal(payload?.x, null);

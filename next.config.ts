@@ -15,7 +15,7 @@ const IMAGE_ENGINE_FILES = [
 const nextConfig: NextConfig = {
   // The public site address is used by both server and browser code.
   env: {
-    ALMDAM_ORIGIN: process.env.ALMDAM_ORIGIN || "https://assets.autumnlakemarketing.com",
+    ALMDAM_ORIGIN: process.env.ALMDAM_ORIGIN || "https://dam.autumnlakemarketing.com",
   },
   serverExternalPackages: ["exifr", "sharp", "@napi-rs/canvas", "@hyzyla/pdfium"],
   // Brand template downloads run headless Chromium (puppeteer-core and @sparticuz/chromium are on

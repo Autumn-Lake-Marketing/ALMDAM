@@ -3,7 +3,7 @@ import test from "node:test";
 import { handoffFailureWords, handoffRetryable, LANE_MAX_HOPS } from "./lane-handoff-rules";
 import { startLaneWith, type HandoffPorts } from "./lane-handoff";
 
-const ORIGIN = "https://assets.autumnlakemarketing.com";
+const ORIGIN = "https://dam.autumnlakemarketing.com";
 const RUN = "00000000-0000-4000-8000-000000000001";
 
 /** Ports on a fake clock: `relay` answers with a request id or null, statuses come in order. */

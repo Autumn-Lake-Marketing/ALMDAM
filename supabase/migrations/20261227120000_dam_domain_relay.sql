@@ -1,5 +1,5 @@
--- Move the background lane relay to https://assets.autumnlakemarketing.com.
--- The previous address still works, so lanes started there are relayed to the new address.
+-- Move the background lane relay to https://dam.autumnlakemarketing.com.
+-- Both previous addresses still work, so lanes started there are relayed to the new address.
 -- Preview and other unmatched origins keep calling themselves directly.
 -- The relay token and permissions stay unchanged.
 --
@@ -9,8 +9,8 @@
 begin;
 
 update asset_library.media_parity_relay
-   set origin = 'https://assets.autumnlakemarketing.com'
- where origin = 'https://almdam.vercel.app';
+   set origin = 'https://dam.autumnlakemarketing.com'
+ where origin in ('https://almdam.vercel.app', 'https://assets.autumnlakemarketing.com');
 
 create or replace function asset_library.media_parity_relay_lane(p_origin text, p_run_id uuid, p_hop integer)
 returns bigint
@@ -26,8 +26,11 @@ begin
   if v_origin is null or not (
     p_origin is not distinct from v_origin
     or (
-      v_origin = 'https://assets.autumnlakemarketing.com'
-      and p_origin is not distinct from 'https://almdam.vercel.app'
+      v_origin = 'https://dam.autumnlakemarketing.com'
+      and coalesce(p_origin in (
+        'https://assets.autumnlakemarketing.com',
+        'https://almdam.vercel.app'
+      ), false)
     )
   ) then
     return null;
@@ -64,8 +67,11 @@ begin
   if v_origin is null or not (
     p_origin is not distinct from v_origin
     or (
-      v_origin = 'https://assets.autumnlakemarketing.com'
-      and p_origin is not distinct from 'https://almdam.vercel.app'
+      v_origin = 'https://dam.autumnlakemarketing.com'
+      and coalesce(p_origin in (
+        'https://assets.autumnlakemarketing.com',
+        'https://almdam.vercel.app'
+      ), false)
     )
   ) then
     return null;

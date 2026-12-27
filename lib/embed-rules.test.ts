@@ -220,12 +220,12 @@ test("preset rules match downloads for SVG and PDF and hide Original for photos"
 });
 
 test("snippet is an img tag and never a Cloudinary URL", () => {
-  const url = embedPublicUrl("https://assets.autumnlakemarketing.com/", "abc_def-0123456789ABCD", "jpg");
-  assert.equal(url, "https://assets.autumnlakemarketing.com/e/abc_def-0123456789ABCD.jpg");
+  const url = embedPublicUrl("https://dam.autumnlakemarketing.com/", "abc_def-0123456789ABCD", "jpg");
+  assert.equal(url, "https://dam.autumnlakemarketing.com/e/abc_def-0123456789ABCD.jpg");
   const snippet = embedSnippet(url, `Lobby "east" <wing> & more`);
   assert.equal(
     snippet,
-    `<img src="https://assets.autumnlakemarketing.com/e/abc_def-0123456789ABCD.jpg" alt="Lobby &quot;east&quot; &lt;wing&gt; &amp; more" loading="lazy">`,
+    `<img src="https://dam.autumnlakemarketing.com/e/abc_def-0123456789ABCD.jpg" alt="Lobby &quot;east&quot; &lt;wing&gt; &amp; more" loading="lazy">`,
   );
   assert.equal(snippet.includes("cloudinary"), false);
   assert.equal(snippet.includes("res.cloudinary.com"), false);
@@ -251,8 +251,8 @@ test("serve headers cache for five minutes and blocked headers do not", () => {
 
 test("origin falls back when the host header is not a host", () => {
   assert.equal(
-    requestOriginFromHeaders({ get: (name) => (name === "host" ? "assets.autumnlakemarketing.com" : null) }),
-    "https://assets.autumnlakemarketing.com",
+    requestOriginFromHeaders({ get: (name) => (name === "host" ? "dam.autumnlakemarketing.com" : null) }),
+    "https://dam.autumnlakemarketing.com",
   );
   assert.equal(
     requestOriginFromHeaders({ get: (name) => (name === "host" ? "localhost:3000" : null) }),
@@ -260,6 +260,6 @@ test("origin falls back when the host header is not a host", () => {
   );
   assert.equal(
     requestOriginFromHeaders({ get: (name) => (name === "host" ? "evil.com/path" : null) }),
-    "https://assets.autumnlakemarketing.com",
+    "https://dam.autumnlakemarketing.com",
   );
 });

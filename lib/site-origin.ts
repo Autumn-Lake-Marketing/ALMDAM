@@ -1,5 +1,5 @@
 /** Public address of ALMDAM. ALMDAM_ORIGIN is optional and public. */
-export const DEFAULT_SITE_ORIGIN = "https://assets.autumnlakemarketing.com";
+export const DEFAULT_SITE_ORIGIN = "https://dam.autumnlakemarketing.com";
 
 export function resolveSiteOrigin(value: string | undefined): string {
   const trimmed = value?.trim().replace(/\/+$/, "");

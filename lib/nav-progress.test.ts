@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { startsPageLoad, type LinkClick } from "./nav-progress";
 
-const here = { origin: "https://assets.autumnlakemarketing.com", pathname: "/", search: "" };
+const here = { origin: "https://dam.autumnlakemarketing.com", pathname: "/", search: "" };
 const click = (patch: Partial<LinkClick> = {}): LinkClick => ({
   defaultPrevented: true,
   button: 0,
@@ -15,7 +15,7 @@ const click = (patch: Partial<LinkClick> = {}): LinkClick => ({
 
 test("a Link click to another page starts the bar", () => {
   assert.equal(startsPageLoad(click(), here), true);
-  assert.equal(startsPageLoad(click({ href: "https://assets.autumnlakemarketing.com/collections/1" }), here), true);
+  assert.equal(startsPageLoad(click({ href: "https://dam.autumnlakemarketing.com/collections/1" }), here), true);
   assert.equal(startsPageLoad(click({ href: "/?type=image" }), here), true);
 });
 
